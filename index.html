@@ -44,7 +44,7 @@ textarea{
     margin-top:20px;
 }
 
-.gear{
+.caption{
     margin:15px 0;
     padding:10px;
     background:#eef6ff;
@@ -60,15 +60,9 @@ textarea{
 
 <h1>ギヤ比係数カリキュレータ</h1>
 
-<p>タイヤ径</p>
-
-<select id="intPart"></select>
-.
-<select id="decimalPart"></select>
-mm
-
-<div class="gear">
-
+<div class="caption">
+モーター1回転あたりのタイヤ移動距離をギヤ比ごとに計算します<br>
+表示順：
 5.0:1 /
 4.2:1 /
 4.0:1 /
@@ -76,6 +70,15 @@ mm
 3.5:1
 
 </div>
+
+<label>タイヤ径：</label>
+
+<select id="intPart"></select>
+.
+<select id="decimalPart"></select>
+mm
+
+<p></p>
 
 <button onclick="calculate()">計算</button>
 
