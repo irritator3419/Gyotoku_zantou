@@ -4,51 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ギヤ比係数カリキュレータ</title>
+<title>ヒオウのおもちゃ置き場</title>
 
 <style>
 
 body{
-    font-family: sans-serif;
+    font-family:sans-serif;
     background:#f5f5f5;
+    margin:0;
     padding:20px;
 }
 
 .container{
     max-width:700px;
     margin:auto;
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
 }
 
 h1{
     text-align:center;
+    color:#333;
 }
 
-select{
-    font-size:18px;
-    padding:5px;
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
 }
 
-button{
+.card{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    margin-top:0;
+}
+
+.button{
+    display:inline-block;
+    text-decoration:none;
+    background:#1976d2;
+    color:white;
     padding:10px 20px;
-    margin-right:10px;
-    margin-top:10px;
-}
-
-textarea{
-    width:100%;
-    height:300px;
-    margin-top:20px;
-}
-
-.caption{
-    margin:15px 0;
-    padding:10px;
-    background:#eef6ff;
     border-radius:5px;
+}
+
+.button:hover{
+    background:#1565c0;
+}
+
+.coming-soon{
+    background:#999;
+}
+
+.footer{
+    text-align:center;
+    color:#777;
+    margin-top:30px;
+    font-size:14px;
 }
 
 </style>
@@ -58,84 +74,39 @@ textarea{
 
 <div class="container">
 
-<h1>ギヤ比係数カリキュレータ</h1>
+<h1>おもちゃ置き場</h1>
 
-<div class="caption">
-モーター1回転あたりのタイヤ移動距離をギヤ比ごとに計算します<br>
-表示順：
-5.0:1 /
-4.2:1 /
-4.0:1 /
-3.7:1 /
-3.5:1
 
+<div class="card">
+    <h2>ギヤ比係数カリキュレータ</h2>
+
+    <p>
+        タイヤ径とギヤ比から、
+        モーター1回転あたりのタイヤ移動距離を比較できます。
+    </p>
+
+    <a class="button" href="gearcalc.html">
+        開く
+    </a>
 </div>
 
-<label>タイヤ径：</label>
+<div class="card">
+    <h2>日程調整</h2>
 
-<select id="intPart"></select>
-.
-<select id="decimalPart"></select>
-mm
+    <p>
+        みんなの予定を合わせよう！
+    </p>
 
-<p></p>
-
-<button onclick="calculate()">計算</button>
-
-<button onclick="clearResult()">表示リセット</button>
-
-<textarea id="resultBox" readonly></textarea>
-
+    <a class="button coming-soon" href="#">
+        準備中
+    </a>
 </div>
 
-<script>
+<div class="footer">
+    © developed by ヒオウ
+</div>
 
-const intPart=document.getElementById('intPart');
-for(let i=22;i<=35;i++){
-    const op=document.createElement('option');
-    op.value=i;
-    op.text=i;
-    intPart.appendChild(op);
-}
-
-const decimalPart=document.getElementById('decimalPart');
-for(let i=0;i<=9;i++){
-    const op=document.createElement('option');
-    op.value=i;
-    op.text=i;
-    decimalPart.appendChild(op);
-}
-
-const gearRatios=[5.0,4.2,4.0,3.7,3.5];
-
-function calculate(){
-
-    const diameter=parseFloat(
-        intPart.value + "." + decimalPart.value
-    );
-
-    const tireCircumference=
-        diameter * Math.PI;
-
-    let result=
-`タイヤ径:${diameter.toFixed(1)} mm
-`;
-
-    const values=gearRatios.map(ratio=>
-        (tireCircumference / ratio).toFixed(1)
-    );
-
-    result+=values.join(" / ");
-    result+="\n\n";
-
-    document.getElementById("resultBox").value+=result;
-}
-
-function clearResult(){
-    document.getElementById("resultBox").value="";
-}
-
-</script>
+</div>
 
 </body>
 </html>
