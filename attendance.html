@@ -148,6 +148,20 @@ body{
     overscroll-behavior:comtain;
 }
 
+.modal-body{
+    overflow-y:auto;
+    flex:1;
+}
+
+modal-footer{
+    position:stickey;
+    bottom:0;
+    background:white;
+    padding:10px;
+    border-top:1px sorid #ddd;
+    display:flex;
+    gap:10px;
+}
 
 .modal input,
 .modal select,
@@ -297,89 +311,93 @@ body{
 <div id="modal" class="modal">
 
   <div class="modal-content">
+  
+  <div class="modal-body">
 
-    <h3 id="selectedDate"></h3>
+        <h3 id="selectedDate"></h3>
 
-    <p>利用者</p>
+        <p>利用者</p>
 
-    <div id="selectedUser"></div>
+        <div id="selectedUser"></div>
 
-<p>参加可否</p>
+    <p>参加可否</p>
 
-<div class="status-group">
+    <div class="status-group">
 
-    <button
-        type="button"
-        class="status-btn maru selected"
-        data-status="○">
-        ○
-    </button>
+        <button
+            type="button"
+            class="status-btn maru selected"
+            data-status="○">
+            ○
+        </button>
 
-    <button
-        type="button"
-        class="status-btn sankaku"
-        data-status="△">
-        △
-    </button>
+        <button
+            type="button"
+            class="status-btn sankaku"
+            data-status="△">
+            △
+        </button>
 
-    <button
-        type="button"
-        class="status-btn batsu"
-        data-status="×">
-        ×
-    </button>
+        <button
+            type="button"
+            class="status-btn batsu"
+            data-status="×">
+            ×
+        </button>
 
-</div>
-
-<input
-    type="hidden"
-    id="status"
-    value="○">
-
-    <p>希望地</p>
-
-    <select id="location">
-      <option>EDM</option>
-      <option>EDION AKIBA</option>
-      <option>Geeks</option>
-      <option>コジマ 江戸川</option>
-      <option>コジマ 柏</option>
-      <option>コジマ 江北</option>
-      <option>コジマ 新船橋</option>
-      <option>コジマ 松戸</option>
-      <option>レジャラン 春日部</option>
-      <option>ヤチカン</option>
-      <option>YONTAMA</option>
-      <option>BLUE ROCK</option>
-      <option>MINI4's</option>
-      <option>その他</option>
-    </select>
-
- <!--   <p>自由入力</p>
-
-    <input id="otherLocation" type="text">
--->
-    <p>コメント</p>
-
-    <textarea id="comment"></textarea>
-
-    <br><br>
-    
-    <hr>
-
-    <h4>参加状況</h4>
-
-    <div id="attendanceList">
     </div>
 
-    <button id="saveBtn">
-      保存
-    </button>
+    <input
+        type="hidden"
+        id="status"
+        value="○">
 
-    <button id="closeBtn">
-      閉じる
-    </button>
+        <p>希望地</p>
 
+        <select id="location">
+            <option>EDM</option>
+            <option>EDION AKIBA</option>
+            <option>Geeks</option>
+            <option>コジマ 江戸川</option>
+            <option>コジマ 柏</option>
+            <option>コジマ 江北</option>
+            <option>コジマ 新船橋</option>
+            <option>コジマ 松戸</option>
+            <option>レジャラン 春日部</option>
+            <option>ヤチカン</option>
+            <option>YONTAMA</option>
+            <option>BLUE ROCK</option>
+            <option>MINI4's</option>
+            <option>その他</option>
+        </select>
+
+        <p>コメント</p>
+
+        <textarea id="comment"></textarea>
+
+        <br><br>
+    
+        <hr>
+
+        <h4>参加状況</h4>
+
+        <div id="attendanceList">
+        </div>
+
+    </div>
+    
+    <div class = "modal-footer">
+    
+     <button id="saveBtn">
+       保存
+     </button>
+
+     <button id="closeBtn">
+       閉じる
+     </button>
+    
+    </div>
+    
   </div>
 
 </div>
