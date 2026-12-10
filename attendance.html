@@ -118,6 +118,94 @@ body{
 
 }
 
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:500px;
+    margin:50px auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+.modal input,
+.modal select,
+.modal textarea{
+    width:100%;
+    padding:8px;
+    box-sizing:border-box;
+}
+
+.status-group{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.status-btn{
+    flex:1;
+    font-size:28px;
+    font-weight:bold;
+    padding:15px;
+    border-radius:10px;
+    border:2px solid #ccc;
+    background:white;
+}
+
+.status-btn:hover{
+    cursor:pointer;
+}
+
+.status-btn{
+    flex:1;
+    padding:15px;
+    font-size:30px;
+
+    border:3px solid #ccc;
+    border-radius:10px;
+
+    transition:0.1s;
+}
+
+.maru{
+    color:#2e7d32;
+    font-size:45px;
+}
+
+.sankaku{
+    color:#f9a825;
+    font-size:22px;
+}
+
+.batsu{
+    color:#c62828;
+}
+
+.status-btn.selected{
+    border-color:#333;
+}
+
+.maru.selected{
+    background:#c8e6c9;
+}
+
+.sankaku.selected{
+    background:#fff9c4;
+}
+
+.batsu.selected{
+    background:#ffcdd2;
+}
+
 </style>
 </head>
 <body>
@@ -151,7 +239,110 @@ body{
 
 </div>
 
-<script>
+<div id="modal" class="modal">
+
+  <div class="modal-content">
+
+    <h3 id="selectedDate"></h3>
+
+    <p>利用者</p>
+
+    <div id="selectedUser"></div>
+
+<p>参加可否</p>
+
+<div class="status-group">
+
+    <button
+        type="button"
+        class="status-btn maru selected"
+        data-status="○">
+        ○
+    </button>
+
+    <button
+        type="button"
+        class="status-btn sankaku"
+        data-status="△">
+        △
+    </button>
+
+    <button
+        type="button"
+        class="status-btn batsu"
+        data-status="×">
+        ×
+    </button>
+
+</div>
+
+<input
+    type="hidden"
+    id="status"
+    value="○">
+
+    <p>希望地</p>
+
+    <select id="location">
+      <option>富士夢大陸</option>
+      <option>浜松鑑定団</option>
+      <option>タミヤ掛川</option>
+      <option>その他</option>
+    </select>
+
+    <p>自由入力</p>
+
+    <input id="otherLocation" type="text">
+
+    <p>コメント</p>
+
+    <textarea id="comment"></textarea>
+
+    <br><br>
+
+    <button id="saveBtn">
+      保存
+    </button>
+
+    <button id="closeBtn">
+      閉じる
+    </button>
+
+  </div>
+
+</div>
+
+<!--javascript部分-->
+<script type="module">
+
+<!--Firebase接続-->
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc
+}
+from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDDACBQ7PnumBBLMzmM46RBODoiFMsR7l4",
+  authDomain: "gyotoku-zantou.firebaseapp.com",
+  projectId: "gyotoku-zantou",
+  storageBucket: "gyotoku-zantou.firebasestorage.app",
+  messagingSenderId: "1061971367437",
+  appId: "1:1061971367437:web:b9c4da3652e36677332744"
+};
+
+const app =
+initializeApp(firebaseConfig);
+
+const db =
+getFirestore(app);
+
+let currentSelectedDate = "";
 
 const STORAGE_KEY = "mini4wd_user";
 
@@ -285,6 +476,29 @@ function renderCalendar(){
 
         cell.innerHTML =
         `<div class="day-number">${day}</div>`;
+        
+        cell.addEventListener("click",()=>{
+
+        const monthString =
+        String(month + 1)
+        .padStart(2,"0");
+
+           const dayString =
+        String(day)
+        .padStart(2,"0");
+
+        selectedDate.textContent =
+        `${year}/${monthString}/${dayString}`;
+        
+        currentSelectedDate =
+        `${year}-${monthString}-${dayString}`;
+
+        selectedUser.textContent =
+        userSelect.value;
+
+        modal.style.display="block";
+
+        });
 
         calendar.appendChild(cell);
 
@@ -305,6 +519,26 @@ document
 });
 
 document
+.getElementById("closeBtn")
+.addEventListener("click",()=>{
+
+    console.log("close click");
+
+    modal.style.display="none";
+
+});
+
+document
+.getElementById("saveBtn")
+.addEventListener("click",()=>{
+
+    alert(
+      "次回Firebase保存を実装します"
+    );
+
+});
+
+document
 .getElementById("nextBtn")
 .addEventListener("click",()=>{
 
@@ -317,6 +551,38 @@ document
 });
 
 renderCalendar();
+
+const modal =
+document.getElementById("modal");
+
+const selectedDate =
+document.getElementById("selectedDate");
+
+const selectedUser =
+document.getElementById("selectedUser");
+
+document
+.querySelectorAll(".status-btn")
+.forEach(btn=>{
+
+    btn.addEventListener("click",()=>{
+
+        document
+        .querySelectorAll(".status-btn")
+        .forEach(b=>
+            b.classList.remove("selected")
+        );
+
+        btn.classList.add("selected");
+
+        document
+        .getElementById("status")
+        .value =
+        btn.dataset.status;
+
+    });
+
+});
 
 </script>
 
