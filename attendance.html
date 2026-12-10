@@ -20,6 +20,7 @@ body{
 }
 
 .user-area{
+    display: flex;
     background:white;
     padding:15px;
     border-radius:10px;
@@ -29,6 +30,11 @@ body{
 
 .user-area label{
     font-weight:bold;
+}
+
+.user-area .master-links{
+    margin-left:auto;
+    font-size:12px;
 }
 
 .user-area select{
@@ -206,6 +212,41 @@ body{
     background:#ffcdd2;
 }
 
+.day-status{
+    margin-top:8px;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+}
+
+#attendanceList{
+    max-height:200px;
+    overflow-y:auto;
+    border:1px solid #ddd;
+    padding:10px;
+    border-radius:5px;
+    background:#fafafa;
+}
+
+.day-status .circle{
+    color: green;
+}
+
+.day-status .triangle{
+    color: orange;
+}
+
+.day-status .cross{
+    color: red;
+}
+
+.my-status{
+    background-color: #d4edda;
+    padding: 0 3px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
 </style>
 </head>
 <body>
@@ -214,14 +255,22 @@ body{
 
 <div class="user-area">
 
-<label for="userSelect">利用者：</label>
+    <label for="userSelect">利用者：</label>
 
-<select id="userSelect">
-    <option>ゲスト</option>
-    <option>隼也</option>
-    <option>Aさん</option>
-    <option>Bさん</option>
-</select>
+    <select id="userSelect">
+        <option>ゲスト</option>
+        <option>ある</option>
+        <option>クラサキ</option>
+        <option>くるひな</option>
+        <option>だたろう</option>
+        <option>ヒオウ</option>
+    </select>
+
+    <div class="master-links">
+        <a>利用者管理</a>
+        <br>
+        <a>候補地管理</a>
+    </div>
 
 </div>
 
@@ -284,21 +333,38 @@ body{
     <p>希望地</p>
 
     <select id="location">
-      <option>富士夢大陸</option>
-      <option>浜松鑑定団</option>
-      <option>タミヤ掛川</option>
+      <option>EDM</option>
+      <option>EDION AKIBA</option>
+      <option>Geeks</option>
+      <option>コジマ 江戸川</option>
+      <option>コジマ 柏</option>
+      <option>コジマ 江北</option>
+      <option>コジマ 新船橋</option>
+      <option>コジマ 松戸</option>
+      <option>レジャラン 春日部</option>
+      <option>ヤチカン</option>
+      <option>YONTAMA</option>
+      <option>BLUE ROCK</option>
+      <option>MINI4's</option>
       <option>その他</option>
     </select>
 
-    <p>自由入力</p>
+ <!--   <p>自由入力</p>
 
     <input id="otherLocation" type="text">
-
+-->
     <p>コメント</p>
 
     <textarea id="comment"></textarea>
 
     <br><br>
+    
+    <hr>
+
+    <h4>参加状況</h4>
+
+    <div id="attendanceList">
+    </div>
 
     <button id="saveBtn">
       保存
@@ -312,10 +378,9 @@ body{
 
 </div>
 
-<!--javascript部分-->
+
 <script type="module">
 
-<!--Firebase接続-->
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 
@@ -323,7 +388,9 @@ import {
     getFirestore,
     doc,
     setDoc,
-    getDoc
+    getDoc,
+    collection,
+    getDocs
 }
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
@@ -475,17 +542,10 @@ function renderCalendar(){
         }
 
         cell.innerHTML =
-        `<div class="day-number">${day}</div>`;
+        `<div class="day-number">${day}</div>
+        <div class="day-status"></div>`;
         
         cell.addEventListener("click",()=>{
-
-        const monthString =
-        String(month + 1)
-        .padStart(2,"0");
-
-           const dayString =
-        String(day)
-        .padStart(2,"0");
 
         selectedDate.textContent =
         `${year}/${monthString}/${dayString}`;
@@ -497,10 +557,33 @@ function renderCalendar(){
         userSelect.value;
 
         modal.style.display="block";
+        
+        loadAttendance(
+        currentSelectedDate,
+        userSelect.value
+        );
+        loadAttendanceList(
+        currentSelectedDate
+        );
 
         });
+        
+        const monthString =
+        String(month + 1)
+        .padStart(2,"0");
+
+        const dayString =
+        String(day)
+        .padStart(2,"0");
+        
+        const targetDate =
+        `${year}-${monthString}-${dayString}`;
+
+        cell.dataset.date =
+        targetDate;
 
         calendar.appendChild(cell);
+        loadCalendarStatus();
 
     }
 
@@ -530,11 +613,43 @@ document
 
 document
 .getElementById("saveBtn")
-.addEventListener("click",()=>{
+.addEventListener("click", async ()=>{
 
-    alert(
-      "次回Firebase保存を実装します"
+    const user =
+    userSelect.value;
+
+    const status =
+    document
+    .getElementById("status")
+    .value;
+
+    const location =
+    document
+    .getElementById("location")
+    .value;
+
+    const comment =
+    document
+    .getElementById("comment")
+    .value;
+
+    const docId =
+    `${currentSelectedDate}_${user}`;
+
+    await setDoc(
+        doc(db,"attendance",docId),
+        {
+            user,
+            date:currentSelectedDate,
+            status,
+            location,
+            comment
+        }
     );
+
+    modal.style.display="none";
+    
+    await loadCalendarStatus();
 
 });
 
@@ -583,6 +698,254 @@ document
     });
 
 });
+
+async function loadAttendance(date,user){
+
+    const docId =
+    `${date}_${user}`;
+
+    const docRef =
+    doc(
+        db,
+        "attendance",
+        docId
+    );
+
+    const docSnap =
+    await getDoc(docRef);
+
+    if(!docSnap.exists()){
+
+        resetForm();
+
+        return;
+
+    }
+
+    const data =
+    docSnap.data();
+
+    document
+    .getElementById("status")
+    .value =
+    data.status || "○";
+
+    document
+    .getElementById("location")
+    .value =
+    data.location || "";
+
+    document
+    .getElementById("comment")
+    .value =
+    data.comment || "";
+
+    setStatusButton(
+        data.status || "○"
+    );
+
+}
+
+function setStatusButton(status){
+
+    document
+    .querySelectorAll(".status-btn")
+    .forEach(btn=>{
+
+        btn.classList.remove(
+            "selected"
+        );
+
+        if(
+            btn.dataset.status
+            === status
+        ){
+            btn.classList.add(
+                "selected"
+            );
+        }
+
+    });
+
+}
+
+function resetForm(){
+
+    document
+    .getElementById("status")
+    .value = "○";
+
+    document
+    .getElementById("location")
+    .selectedIndex = 0;
+
+    document
+    .getElementById("comment")
+    .value = "";
+
+    setStatusButton("○");
+
+}
+
+async function loadAttendanceList(date){
+
+    const attendanceList =
+    document.getElementById(
+        "attendanceList"
+    );
+
+    attendanceList.innerHTML =
+    "読込中...";
+
+    const snapshot =
+    await getDocs(
+        collection(
+            db,
+            "attendance"
+        )
+    );
+
+    let html = "";
+
+    snapshot.forEach(docSnap=>{
+
+        const data =
+        docSnap.data();
+
+        if(data.date !== date){
+            return;
+        }
+
+        html += `
+        <div>
+            ${data.user}
+            :
+            ${data.status}
+            &nbsp;/&nbsp;
+            ${data.location || ""}
+            &nbsp;/&nbsp;
+            ${data.comment || ""}
+        </div>
+        <hr>
+        `;
+
+    });
+
+    if(html===""){
+
+        html =
+        "まだ登録者はいません";
+
+    }
+
+    attendanceList.innerHTML =
+    html;
+
+}
+
+async function loadCalendarStatus(){
+
+    const snapshot =
+    await getDocs(
+        collection(db,"attendance")
+    );
+
+    const currentUser =
+    userSelect.value;
+    
+    //日ごとの集計
+    const dateSummary = {};
+
+    snapshot.forEach(docSnap=>{
+
+        const data = docSnap.data();
+        const date = data.date;
+
+        if(!dateSummary[date]){
+            dateSummary[date] = {
+                circle: 0,
+                triangle: 0,
+                cross: 0,
+                myStatus: null
+            };
+        }
+        
+        switch(data.status){
+        case "○" :
+            dateSummary[date].circle++;
+        break;
+        case "△" :
+            dateSummary[date].triangle++;
+        break;
+        case "×" :
+            dateSummary[date].cross++;
+        break;
+        }
+        
+        //自分の回答を保存
+        if(data.user === currentUser){
+            dateSummary[date].myStatus = data.status;
+        }
+        
+    });
+
+    //カレンダーへ反映
+    Object.keys(dateSummary).forEach(date => {
+        
+        const dayCell = document.querySelector(
+            `[data-date="${date}"]`
+        );
+        
+        if(!dayCell) return;
+        
+        const statusDiv = 
+            dayCell.querySelector(".day-status");
+        
+        const s =dateSummary[date];
+
+        //全部0なら何も表示しない
+        if (
+            s.circle === 0 &&
+            s.triangle === 0 &&
+            s.cross === 0
+        ){
+            statusDiv.innerHTML = "";
+            return;
+        }
+        
+        let html = "";
+        
+        html += `<span class="circle">〇${s.circle}</span>`;
+        html += `<span class="triangle">△${s.triangle}</span>`;
+        html += `<span class="cross">×${s.cross}</span>`;
+        
+        statusDiv.innerHTML = html;
+        
+        let targetClass = "";
+        
+        switch (s.myStatus){
+            case "○":
+                targetClass = ".circle";
+                break;
+            case "△":
+                targetClass = ".triangle";
+                break;
+            case "×":
+                targetClass = ".cross";
+                break;
+        }
+        
+        if (targetClass){
+            
+            const target = 
+                statusDiv.querySelector(targetClass);
+            
+            if(target){
+                target.classList.add("my-status");
+            }
+         }
+     });
+}
 
 </script>
 
