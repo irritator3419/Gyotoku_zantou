@@ -417,9 +417,12 @@ import {
     setDoc,
     getDoc,
     collection,
-    getDocs
+    getDocs,
+    query,
+    where
 }
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
 
 const firebaseConfig = {
   apiKey: "AIzaSyDDACBQ7PnumBBLMzmM46RBODoiFMsR7l4",
@@ -466,7 +469,7 @@ document.getElementById("calendar");
 const monthLabel =
 document.getElementById("monthLabel");
 
-function renderCalendar(){
+async function renderCalendar(){
 
     document.body.style.overflow = "hidden";
 
@@ -613,27 +616,28 @@ function renderCalendar(){
         targetDate;
 
         calendar.appendChild(cell);
-        loadCalendarStatus();
 
     }
+
+    await loadCalendarStatus();
 
 }
 
 document
 .getElementById("prevBtn")
-.addEventListener("click",()=>{
+.addEventListener("click", async ()=>{
 
     currentDate.setMonth(
         currentDate.getMonth()-1
     );
 
-    renderCalendar();
+    await renderCalendar();
 
 });
 
 document
 .getElementById("closeBtn")
-.addEventListener("click",()=>{
+.addEventListener("click", ()=>{
 
     console.log("close click");
 
@@ -687,13 +691,13 @@ document
 
 document
 .getElementById("nextBtn")
-.addEventListener("click",()=>{
+.addEventListener("click", async ()=>{
 
     currentDate.setMonth(
         currentDate.getMonth()+1
     );
 
-    renderCalendar();
+    await renderCalendar();
 
 });
 
