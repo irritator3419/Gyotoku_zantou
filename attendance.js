@@ -439,11 +439,14 @@ async function loadAttendanceList(date){
     attendanceList.innerHTML =
     "読込中...";
 
-    const snapshot =
-    await getDocs(
-        collection(db,"attendance"
-        )
+    // 選択した日付のデータだけ取得
+    const q = query(
+        collection(db, "attendance"),
+        where("date", "==", date)
     );
+
+    const snapshot =
+    await getDocs(q);
 
     let html = "";
 
@@ -451,10 +454,6 @@ async function loadAttendanceList(date){
 
         const data =
         docSnap.data();
-
-        if(data.date !== date){
-            return;
-        }
 
         html += `
         <div>
