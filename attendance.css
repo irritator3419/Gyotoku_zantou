@@ -1,0 +1,259 @@
+body{
+    font-family:sans-serif;
+    background:#f5f5f5;
+    margin:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.user-area{
+    display: flex;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.user-area label{
+    font-weight:bold;
+}
+
+.user-area .master-links{
+    margin-left:auto;
+    font-size:12px;
+}
+
+.user-area select{
+    margin-left:10px;
+    padding:5px;
+    font-size:16px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.nav-button{
+    padding:8px 15px;
+    font-size:16px;
+}
+
+#monthLabel{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:5px;
+}
+
+.day-header{
+    text-align:center;
+    font-weight:bold;
+    padding:10px;
+    background:white;
+    border-radius:8px;
+}
+
+.sun-header{
+    color:#d32f2f;
+}
+
+.sat-header{
+    color:#1976d2;
+}
+
+.day{
+    background:white;
+    min-height:90px;
+    border-radius:8px;
+    padding:5px;
+    box-shadow:0 1px 3px rgba(0,0,0,.1);
+}
+
+.day-number{
+    font-size:18px;
+}
+
+.sunday{
+    color:#d32f2f;
+}
+
+.saturday{
+    color:#1976d2;
+}
+
+.today{
+    background:#fff3cd;
+    border:2px solid #ffca28;
+}
+
+.blank{
+    background:none;
+    box-shadow:none;
+}
+
+@media(max-width:600px){
+
+    .day{
+        min-height:70px;
+    }
+
+    #monthLabel{
+        font-size:20px;
+    }
+
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:500px;
+    margin:50px auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+.modal-body{
+    overflow-y:auto;
+    flex:1;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.modal-header h3{
+    margin:0;
+    flex:1;
+}
+
+.header-buttons{
+    display:flex;
+    gap:8px;
+}
+
+.modal input,
+.modal select,
+.modal textarea{
+    width:100%;
+    padding:8px;
+    box-sizing:border-box;
+}
+
+.status-group{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.status-btn{
+    flex:1;
+    font-size:28px;
+    font-weight:bold;
+    padding:15px;
+    border-radius:10px;
+    border:2px solid #ccc;
+    background:white;
+}
+
+.status-btn:hover{
+    cursor:pointer;
+}
+
+.status-btn{
+    flex:1;
+    padding:15px;
+    font-size:30px;
+
+    border:3px solid #ccc;
+    border-radius:10px;
+
+    transition:0.1s;
+}
+
+.maru{
+    color:#2e7d32;
+    font-size:30px;
+}
+
+.sankaku{
+    color:#f9a825;
+    font-size:22px;
+}
+
+.batsu{
+    color:#c62828;
+}
+
+.status-btn.selected{
+    border-color:#333;
+}
+
+.maru.selected{
+    background:#c8e6c9;
+}
+
+.sankaku.selected{
+    background:#fff9c4;
+}
+
+.batsu.selected{
+    background:#ffcdd2;
+}
+
+.day-status{
+    margin-top:8px;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+}
+
+#attendanceList{
+    max-height:200px;
+    overflow-y:auto;
+    border:1px solid #ddd;
+    padding:10px;
+    border-radius:5px;
+    background:#fafafa;
+}
+
+.day-status .circle{
+    color: green;
+}
+
+.day-status .triangle{
+    color: orange;
+}
+
+.day-status .cross{
+    color: red;
+}
+
+.my-status{
+    background-color: #d4edda;
+    padding: 0 3px;
+    border-radius: 4px;
+    font-weight: bold;
+}
