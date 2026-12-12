@@ -306,6 +306,7 @@ document
 });
 
 await loadUsers();
+await loadLocations();
 
 await renderCalendar();
 
@@ -484,43 +485,43 @@ async function loadAttendanceList(date){
 
 async function loadCalendarStatus(){
 
-const year =
-currentDate.getFullYear();
+    const year =
+        currentDate.getFullYear();
 
-const month =
-currentDate.getMonth() + 1;
+    const month =
+        currentDate.getMonth() + 1;
 
-const monthString =
-String(month).padStart(2,"0");
+    const monthString =
+        String(month).padStart(2,"0");
 
-const startDate =
-`${year}-${monthString}-01`;
+    const startDate =
+        `${year}-${monthString}-01`;
 
-const endDate =
-new Date(
-    year,
-    month,
-    0
-);
+    const endDate =
+        new Date(
+        year,
+        month,
+        0
+    );
 
-const lastDay =
-String(endDate.getDate())
-.padStart(2,"0");
+    const lastDay =
+        String(endDate.getDate())
+        .padStart(2,"0");
 
-const endDateStr =
-`${year}-${monthString}-${lastDay}`;
+    const endDateStr =
+        `${year}-${monthString}-${lastDay}`;
 
-const q = query(
-    collection(db,"attendance"),
-    where("date", ">=", startDate),
-    where("date", "<=", endDateStr)
-);
+    const q = query(
+        collection(db,"attendance"),
+        where("date", ">=", startDate),
+        where("date", "<=", endDateStr)
+    );
 
-const snapshot =
-await getDocs(q);
+    const snapshot =
+        await getDocs(q);
 
     const currentUser =
-    userSelect.value;
+        userSelect.value;
     
     //日ごとの集計
     const dateSummary = {};
@@ -657,6 +658,58 @@ async function loadUsers(){
 
         option.textContent =
         user.displayName;
+
+        select.appendChild(
+            option
+        );
+
+    });
+
+}
+
+async function loadLocations(){
+
+    const select =
+    document.getElementById(
+        "location"
+    );
+
+    // 初期選択肢を設定
+    select.innerHTML =
+    '<option value="">-</option>';
+
+    const snapshot =
+    await getDocs(
+        collection(db,"locations")
+    );
+
+    const locations = [];
+
+    snapshot.forEach(docSnap => {
+
+        locations.push(
+            docSnap.data()
+        );
+
+    });
+
+    locations.sort(
+        (a,b)=>
+        a.sortOrder - b.sortOrder
+    );
+
+    locations.forEach(location=>{
+
+        const option =
+        document.createElement(
+            "option"
+        );
+
+        option.value =
+        location.displayName;
+
+        option.textContent =
+        location.displayName;
 
         select.appendChild(
             option
