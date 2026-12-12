@@ -626,18 +626,21 @@ async function loadUsers(){
 
     select.innerHTML = "";
 
-    const snapshot =
-    await getDocs(
-        collection(db,"users")
+    const q = query(
+        collection(db, "users"),
+        where("active", "==", true)
     );
+
+    const snapshot = await getDocs(q);
 
     const users = [];
 
     snapshot.forEach(docSnap => {
 
-        users.push(
-            docSnap.data()
-        );
+        users.push({
+            id: docSnap.id,
+            ...docSnap.data()
+        });
 
     });
 
@@ -678,18 +681,21 @@ async function loadLocations(){
     select.innerHTML =
     '<option value="">-</option>';
 
-    const snapshot =
-    await getDocs(
-        collection(db,"locations")
+    const q = query(
+        collection(db, "locations"),
+        where("active", "==", true)
     );
+
+    const snapshot = await getDocs(q);
 
     const locations = [];
 
     snapshot.forEach(docSnap => {
 
-        locations.push(
-            docSnap.data()
-        );
+        locations.push({
+            id: docSnap.id,
+            ...docSnap.data()
+        });
 
     });
 
