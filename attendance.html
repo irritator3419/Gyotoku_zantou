@@ -835,9 +835,7 @@ async function loadAttendanceList(date){
 
     const snapshot =
     await getDocs(
-        collection(
-            db,
-            "attendance"
+        collection(db,"attendance"
         )
     );
 
@@ -881,10 +879,29 @@ async function loadAttendanceList(date){
 
 async function loadCalendarStatus(){
 
-    const snapshot =
-    await getDocs(
-        collection(db,"attendance")
-    );
+const year =
+currentDate.getFullYear();
+
+const month =
+currentDate.getMonth() + 1;
+
+const monthString =
+String(month).padStart(2,"0");
+
+const startDate =
+`${year}-${monthString}-01`;
+
+const endDate =
+`${year}-${monthString}-31`;
+
+const q = query(
+    collection(db,"attendance"),
+    where("date", ">=", startDate),
+    where("date", "<=", endDate)
+);
+
+const snapshot =
+await getDocs(q);
 
     const currentUser =
     userSelect.value;
