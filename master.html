@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マスタ管理</title>
+    <link rel="stylesheet" href="master.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>マスタ管理</h1>
+            <a href="attendance.html">← 出欠管理に戻る</a>
+        </header>
+
+        <div class="tabs">
+            <button id="usersTab" class="tab active">
+                利用者マスタ
+            </button>
+
+            <button id="locationsTab" class="tab">
+                候補地マスタ
+            </button>
+        </div>
+
+        <section class="master-section">
+
+            <h2 id="sectionTitle">利用者一覧</h2>
+
+            <div id="loadingMessage" class="message">
+                読み込み中...
+            </div>
+
+            <div id="errorMessage" class="error"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>順序</th>
+                        <th id="nameHeader">利用者名</th>
+                        <th>ドキュメントID</th>
+                    </tr>
+                </thead>
+
+                <tbody id="masterList">
+                </tbody>
+            </table>
+
+        </section>
+
+        <section class="add-section">
+
+            <h2 id="addTitle">利用者を追加</h2>
+
+            <form id="addForm">
+
+                <div class="form-group">
+                    <label for="documentId">
+                        ドキュメントID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="documentId"
+                        required
+                        maxlength="100"
+                        placeholder="例：user001"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="displayName">
+                        <span id="nameLabel">利用者名</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="displayName"
+                        required
+                        maxlength="50"
+                        placeholder="名称を入力"
+                    >
+                </div>
+
+                <button type="submit" id="addButton">
+                    追加する
+                </button>
+
+            </form>
+
+            <div id="resultMessage" class="message"></div>
+
+        </section>
+
+    </div>
+
+    <script type="module" src="master.js"></script>
+
+</body>
+</html>
