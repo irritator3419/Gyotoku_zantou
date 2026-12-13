@@ -19,9 +19,9 @@ on:
         required: false
         type: string
 
-  # テスト完了まで定期実行を一時停止（木曜日19:00 JST）
-  # schedule:
-  #   - cron: "0 10 * * 4"
+  #テスト完了まで定期実行を一時停止（木曜日19:00 JST）
+  schedule:
+    - cron: "18 14 * * 0"
 
 permissions:
   contents: read
@@ -48,6 +48,6 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
-          FIREBASE_ENV: ${{ inputs.firebase_env }}
+          FIREBASE_ENV: ${{ inputs.firebase_env || 'production' }}
           ATTENDANCE_PAGE_URL: ${{ vars.ATTENDANCE_PAGE_URL }}
           NOTIFY_DATE: ${{ inputs.notify_date }}
