@@ -212,7 +212,7 @@ const weekdays = [
 
 const lines = [];
 
-lines.push("**今週・来週の出欠状況**");
+lines.push("**今週の出欠状況**");
 lines.push("");
 
 for (const item of targetDays) {
@@ -229,7 +229,7 @@ for (const item of targetDays) {
 }
 
 lines.push("");
-lines.push("まだ出欠を登録していない方は、出欠管理ページから回答してください！");
+lines.push("予定登録はこちら↓");
 
 if (attendancePageUrl) {
     lines.push(attendancePageUrl);
