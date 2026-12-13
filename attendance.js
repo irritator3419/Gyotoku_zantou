@@ -13,15 +13,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDDACBQ7PnumBBLMzmM46RBODoiFMsR7l4",
-  authDomain: "gyotoku-zantou.firebaseapp.com",
-  projectId: "gyotoku-zantou",
-  storageBucket: "gyotoku-zantou.firebasestorage.app",
-  messagingSenderId: "1061971367437",
-  appId: "1:1061971367437:web:b9c4da3652e36677332744"
-};
+import { firebaseConfig } from "./firebase-config.js";
 
 const app =
 initializeApp(firebaseConfig);
@@ -585,8 +577,8 @@ async function loadCalendarStatus(){
         
         let html = "";
         
-        html += `<span class="circle">〇${s.circle}</span>`;
-        html += `<span class="triangle">△${s.triangle}</span>`;
+        html += `<span class="circle">〇${s.circle}</span><br>`;
+        html += `<span class="triangle">△${s.triangle}</span><br>`;
         html += `<span class="cross">×${s.cross}</span>`;
         
         statusDiv.innerHTML = html;
