@@ -7,15 +7,39 @@ import { getFirestore } from "firebase-admin/firestore";
 // ========================================
 
 const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
-const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT;
 const attendancePageUrl = process.env.ATTENDANCE_PAGE_URL;
+
+// 接続するFirebase環境を指定
+// development：開発用
+// production：本番用
+
+const firebaseEnv = process.env.FIREBASE_ENV || "development";
+
+let serviceAccountJson;
+let expectedProjectId;
+
+if (firebaseEnv === "development") {
+    serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT;
+    expectedProjectId = "gyotoku-zantou-dev";
+
+} else if (firebaseEnv === "production") {
+    serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_PROD;
+    expectedProjectId = "gyotoku_zantou";
+
+} else {
+    throw new Error(
+        `Firebase環境の指定が不正です: ${firebaseEnv}`
+    );
+}
 
 if (!webhookUrl) {
     throw new Error("DISCORD_WEBHOOK_URL が設定されていません");
 }
 
 if (!serviceAccountJson) {
-    throw new Error("FIREBASE_SERVICE_ACCOUNT が設定されていません");
+    throw new Error(
+        `${firebaseEnv}用のFirebase認証情報が設定されていません`
+    );
 }
 
 // ========================================
@@ -24,9 +48,13 @@ if (!serviceAccountJson) {
 
 const serviceAccount = JSON.parse(serviceAccountJson);
 
-if (serviceAccount.project_id !== "gyotoku-zantou-dev") {
+// 接続先プロジェクトの取り違えを防止
+if (serviceAccount.project_id !== expectedProjectId) {
     throw new Error(
-        `開発用Firebaseではありません: ${serviceAccount.project_id}`
+        `Firebaseプロジェクトが一致しません。` +
+        `指定環境: ${firebaseEnv} / ` +
+        `期待値: ${expectedProjectId} / ` +
+        `実際: ${serviceAccount.project_id}`
     );
 }
 
