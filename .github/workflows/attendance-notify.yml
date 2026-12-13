@@ -1,0 +1,42 @@
+
+name: Attendance Discord Notification
+
+on:
+  # GitHubから手動実行できる
+  workflow_dispatch:
+    inputs:
+      notify_date:
+        description: "通知基準日（YYYY-MM-DD、省略時は日本時間の今日）"
+        required: false
+        type: string
+
+  # 毎週木曜日 20:00（日本時間）
+  schedule:
+    - cron: "0 11 * * 4"
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Send Discord notification
+        run: node notify.js
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          ATTENDANCE_PAGE_URL: ${{ vars.ATTENDANCE_PAGE_URL }}
+          NOTIFY_DATE: ${{ inputs.notify_date }}

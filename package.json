@@ -1,0 +1,12 @@
+{
+  "name": "gyotoku-zantou-notification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "notify": "node notify.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0"
+  }
+}
