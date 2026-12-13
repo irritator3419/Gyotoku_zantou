@@ -1,0 +1,13 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+service-account*.json
+*serviceAccount*.json
+*serviceAccountKey*.json
+
+# Debug logs
+npm-debug.log*
