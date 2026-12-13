@@ -24,7 +24,7 @@ if (firebaseEnv === "development") {
 
 } else if (firebaseEnv === "production") {
     serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_PROD;
-    expectedProjectId = "gyotoku_zantou";
+    expectedProjectId = "gyotoku-zantou";
 
 } else {
     throw new Error(
