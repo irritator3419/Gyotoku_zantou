@@ -585,8 +585,8 @@ async function loadCalendarStatus(){
         
         let html = "";
         
-        html += `<span class="circle">〇${s.circle}</span>`;
-        html += `<span class="triangle">△${s.triangle}</span>`;
+        html += `<span class="circle">〇${s.circle}</span><br>`;
+        html += `<span class="triangle">△${s.triangle}</span><br>`;
         html += `<span class="cross">×${s.cross}</span>`;
         
         statusDiv.innerHTML = html;
