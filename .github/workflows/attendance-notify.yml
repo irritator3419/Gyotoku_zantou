@@ -5,6 +5,15 @@ on:
   # GitHubから手動実行できる
   workflow_dispatch:
     inputs:
+      firebase_env:
+        description: "接続するFirebase環境"
+        required: true
+        type: choice
+        options:
+          - development
+          - production
+        default: development
+
       notify_date:
         description: "通知基準日（YYYY-MM-DD、省略時は日本時間の今日）"
         required: false
@@ -38,5 +47,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
+          FIREBASE_ENV: ${{ inputs.firebase_env }}
           ATTENDANCE_PAGE_URL: ${{ vars.ATTENDANCE_PAGE_URL }}
           NOTIFY_DATE: ${{ inputs.notify_date }}
