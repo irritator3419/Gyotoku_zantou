@@ -10,9 +10,9 @@ on:
         required: false
         type: string
 
-  # 毎週木曜日 20:00（日本時間）
-  schedule:
-    - cron: "0 11 * * 4"
+  # テスト完了まで定期実行を一時停止（木曜日19:00 JST）
+  # schedule:
+  #   - cron: "0 10 * * 4"
 
 permissions:
   contents: read
