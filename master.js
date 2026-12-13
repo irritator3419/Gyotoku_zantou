@@ -15,18 +15,7 @@ import {
 from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 
-// ==================================
-// Firebase設定
-// ==================================
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCv0elm4Ua3HJDqPiTPRAr8ln0PYZZMiu4",
-  authDomain: "gyotoku-zantou-dev.firebaseapp.com",
-  projectId: "gyotoku-zantou-dev",
-  storageBucket: "gyotoku-zantou-dev.firebasestorage.app",
-  messagingSenderId: "934014496161",
-  appId: "1:934014496161:web:14f0853a3e182cdd062fe0"
-};
+import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
