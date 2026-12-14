@@ -28,13 +28,6 @@ const STORAGE_KEY = "mini4wd_user";
 const userSelect =
 document.getElementById("userSelect");
 
-const savedUser =
-localStorage.getItem(STORAGE_KEY);
-
-if(savedUser){
-    userSelect.value = savedUser;
-}
-
 userSelect.addEventListener("change", async ()=>{
 
     // 選択されたユーザーIDを保存
@@ -296,6 +289,14 @@ document
 
 await loadUsers();
 await loadLocations();
+
+// 保存されているユーザーIDを復元
+const savedUser = localStorage.getItem(STORAGE_KEY);
+
+if(savedUser){
+    userSelect.value = savedUser;
+}
+
 
 await renderCalendar();
 
