@@ -50,8 +50,6 @@ document.getElementById("monthLabel");
 
 async function renderCalendar(){
 
-    document.body.style.overflow = "hidden";
-
     calendar.innerHTML="";
 
     const year =
@@ -174,6 +172,7 @@ async function renderCalendar(){
             );
 
         modal.style.display="block";
+        document.body.style.overflow = "hidden";
         
         loadAttendance(
         currentSelectedDate,
@@ -223,10 +222,8 @@ document
 .getElementById("closeBtn")
 .addEventListener("click", ()=>{
 
-    console.log("close click");
-
     modal.style.display="none";
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = "";
 
 });
 
@@ -269,7 +266,7 @@ document
     );
 
     modal.style.display="none";
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = "";
     
     await loadCalendarStatus();
 
