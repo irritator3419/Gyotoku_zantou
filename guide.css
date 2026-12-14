@@ -1,0 +1,85 @@
+
+body {
+    font-family: sans-serif;
+    background: #f5f5f5;
+    margin: 20px;
+    line-height: 1.7;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding-bottom: 80px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.section {
+    background: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.status {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.maru {
+    color: #2e7d32;
+}
+
+.sankaku {
+    color: #f9a825;
+}
+
+.batsu {
+    color: #c62828;
+}
+
+/* 画面下部の戻るボタン */
+/* 画面下部の戻るリンク */
+.back-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 0;
+    background: rgba(245,245,245,.95);
+    text-align: center;
+    box-sizing: border-box;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.back-button {
+    display: inline-block;
+    color: #1976d2;
+    text-decoration: underline;
+    font-size: 14px;
+    padding: 4px 12px;
+}
+
+@media(max-width:600px) {
+    body {
+        margin: 12px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .section {
+        padding: 14px;
+    }
+}
