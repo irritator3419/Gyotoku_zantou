@@ -182,8 +182,13 @@ async function renderCalendar(){
         currentSelectedDate =
         `${year}-${monthString}-${dayString}`;
 
+        // 前回読み込んだドキュメントIDをリセット
+        currentAttendanceDocId = null;
+
         selectedUser.textContent =
-        userSelect.value;
+            getUserDisplayName(
+                userSelect.value
+            );
 
         modal.style.display="block";
         
@@ -246,8 +251,8 @@ document
 .getElementById("saveBtn")
 .addEventListener("click", async ()=>{
 
-    const user =
-    userSelect.value;
+    const userId = userSelect.value;
+    const userName = getUserDisplayName(userId);
 
     const status =
     document
@@ -264,18 +269,20 @@ document
     .getElementById("comment")
     .value;
 
-    const docId =
-    `${currentSelectedDate}_${user}`;
+   const docId = currentAttendanceDocId
+    || `${currentSelectedDate}_${userId}`;
 
     await setDoc(
         doc(db,"attendance",docId),
         {
-            user,
-            date:currentSelectedDate,
-            status,
-            location,
-            comment
-        }
+         userId,
+         user: userName,
+
+         date: currentSelectedDate,
+         status,
+         location,
+         comment
+      }
     );
 
     modal.style.display="none";
@@ -334,21 +341,45 @@ document
 
 });
 
+let currentAttendanceDocId = null;
+
 async function loadAttendance(date,user){
 
-    const docId =
+    // まずユーザーIDで検索
+    let docId =
     `${date}_${user}`;
 
-    const docRef =
+    let docRef =
     doc(
         db,
         "attendance",
         docId
     );
 
-    const docSnap =
-    await getDoc(docRef);
+    let docSnap = await getDoc(docRef);
 
+    // IDで見つからなければ旧形式の名前で検索
+    if(!docSnap.exists()){
+
+        const userName =
+            userSelect.options[
+                userSelect.selectedIndex
+            ].textContent;
+
+        const oldDocId =
+            `${date}_${userName}`;
+
+        const oldDocRef = doc(
+            db,
+            "attendance",
+            oldDocId
+        );
+
+        docSnap = await getDoc(oldDocRef);
+
+    }
+
+    // どちらでも見つからなければ初期化
     if(!docSnap.exists()){
 
         resetForm();
@@ -356,6 +387,9 @@ async function loadAttendance(date,user){
         return;
 
     }
+
+    // 実際に取得したドキュメントIDを保持
+    currentAttendanceDocId = docSnap.id;
 
     const data =
     docSnap.data();
@@ -545,7 +579,7 @@ async function loadCalendarStatus(){
         }
         
         //自分の回答を保存
-        if(data.user === currentUser){
+        if(data.userId === currentUser){
             dateSummary[date].myStatus = data.status;
         }
         
@@ -649,7 +683,7 @@ async function loadUsers(){
         );
 
         option.value =
-        user.displayName;
+        user.id;
 
         option.textContent =
         user.displayName;
@@ -714,5 +748,16 @@ async function loadLocations(){
         );
 
     });
+
+}
+
+function getUserDisplayName(userId){
+
+    const option =
+    userSelect.selectedOptions[0];
+
+    return option
+        ? option.textContent
+        : userId;
 
 }
