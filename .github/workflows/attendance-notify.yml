@@ -21,7 +21,7 @@ on:
 
   #木曜日（18:15 JST）自動実行
   schedule:
-    - cron: "05 10 * * 1"
+    - cron: "15 18 * * 4"
       timezone: "Asia/Tokyo"
 
 permissions:

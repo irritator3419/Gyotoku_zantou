@@ -229,11 +229,11 @@ for (const item of targetDays) {
 }
 
 lines.push("");
-lines.push("予定登録はこちら↓");
 
 if (attendancePageUrl) {
-    lines.push(attendancePageUrl);
+    lines.push(`予定登録は[こちら](${attendancePageUrl})`);
 }
+
 
 const message = lines.join("\n");
 
