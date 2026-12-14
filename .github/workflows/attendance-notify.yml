@@ -19,9 +19,10 @@ on:
         required: false
         type: string
 
-  #テスト完了まで定期実行を一時停止（木曜日19:00 JST）
+  #木曜日（18:15 JST）自動実行
   schedule:
-    - cron: "18 14 * * 0"
+    - cron: "05 10 * * 1"
+      timezone: "Asia/Tokyo"
 
 permissions:
   contents: read
