@@ -13,6 +13,15 @@ on:
           - development
           - production
         default: development
+      
+      discord_env:
+        description: "通知先のDiscord環境"
+        required: true
+        type: choice
+        options:
+          - development
+          - production
+        default: development
 
       notify_date:
         description: "通知基準日（YYYY-MM-DD、省略時は日本時間の今日）"
@@ -46,7 +55,8 @@ jobs:
       - name: Send Discord notification
         run: node notify.js
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: >-
+            ${{ (inputs.discord_env || 'production') == 'production' && secrets.DISCORD_WEBHOOK_URL_PROD || secrets.DISCORD_WEBHOOK_URL }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
           FIREBASE_ENV: ${{ inputs.firebase_env || 'production' }}
