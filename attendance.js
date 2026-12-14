@@ -36,25 +36,15 @@ if(savedUser){
 }
 
 userSelect.addEventListener("change", async ()=>{
+
+    // 選択されたユーザーIDを保存
     localStorage.setItem(
         STORAGE_KEY,
         userSelect.value
     );
-    await loadUsers();
-
-    const savedUser =
-    localStorage.getItem(
-        STORAGE_KEY
-    );
-
-    if(savedUser){
-
-        userSelect.value =
-        savedUser;
-
-    }
 
     await renderCalendar();
+
 });
 
 let currentDate = new Date();
