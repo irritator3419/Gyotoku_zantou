@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>マスタ管理</title>
     <link rel="stylesheet" href="master.css">
 </head>
+
 <body>
 
     <div class="container">
@@ -28,76 +29,110 @@
 
         <section class="master-section">
 
-            <h2 id="sectionTitle">利用者一覧</h2>
+            <section class="master-section">
 
-            <div id="loadingMessage" class="message">
-                読み込み中...
-            </div>
+                <div class="master-header">
 
-            <div id="errorMessage" class="error"></div>
+                    <h2 id="sectionTitle">利用者一覧</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>順序</th>
-                        <th id="nameHeader">利用者名</th>
-                        <th>ドキュメントID</th>
-                    </tr>
-                </thead>
+                    <div class="edit-controls">
 
-                <tbody id="masterList">
-                </tbody>
-            </table>
+                        <button type="button" id="editButton">
+                            編集
+                        </button>
 
-        </section>
+                        <button type="button" id="cancelButton" hidden>
+                            キャンセル
+                        </button>
 
-        <section class="add-section">
+                        <button type="button" id="saveButton" hidden>
+                            保存
+                        </button>
 
-            <h2 id="addTitle">利用者を追加</h2>
+                    </div>
 
-            <form id="addForm">
-
-                <div class="form-group">
-                    <label for="documentId">
-                        ドキュメントID
-                    </label>
-
-                    <input
-                        type="text"
-                        id="documentId"
-                        required
-                        maxlength="100"
-                        placeholder="例：user001"
-                    >
                 </div>
 
-                <div class="form-group">
-                    <label for="displayName">
-                        <span id="nameLabel">利用者名</span>
-                    </label>
-
-                    <input
-                        type="text"
-                        id="displayName"
-                        required
-                        maxlength="50"
-                        placeholder="名称を入力"
-                    >
+                <div id="loadingMessage" class="message">
+                    読み込み中...
                 </div>
 
-                <button type="submit" id="addButton">
-                    追加する
-                </button>
+                <div id="errorMessage" class="error"></div>
 
-            </form>
+                <div class="table-scroll">
 
-            <div id="resultMessage" class="message"></div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>順序</th>
+                                <th id="nameHeader">利用者名</th>
+                            </tr>
+                        </thead>
 
-        </section>
+                        <tbody id="masterList">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="add-section">
+
+                <h2 id="addTitle">利用者追加</h2>
+
+                <form id="addForm">
+
+                    <div class="form-group">
+                        <label for="displayName">
+                            <span id="nameLabel">利用者名</span>
+                        </label>
+
+                        <input type="text" id="displayName" required maxlength="50" placeholder="名称を入力">
+                    </div>
+
+                    <button type="submit" id="addButton">
+                        追加する
+                    </button>
+
+                </form>
+
+                <div id="resultMessage" class="message"></div>
+
+            </section>
 
     </div>
 
     <script type="module" src="master.js"></script>
+    <script>
+    window.addEventListener("load", () => {
+        const info = document.createElement("div");
+
+        info.style.cssText = `
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 9999;
+            background: #222;
+            color: white;
+            padding: 8px;
+            font-size: 12px;
+        `;
+
+        function updateInfo() {
+    info.textContent =
+        `画面:${window.innerHeight}px / ` +
+        `ページ:${document.documentElement.scrollHeight}px / ` +
+        `本文:${document.body.scrollHeight}px / ` +
+        `画面下端:${window.visualViewport?.height}px`;
+}
+
+window.addEventListener("resize", updateInfo);
+window.visualViewport?.addEventListener("resize", updateInfo);
+window.addEventListener("scroll", updateInfo);
+    });
+</script>
 
 </body>
+
 </html>

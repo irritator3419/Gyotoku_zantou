@@ -1,5 +1,5 @@
 import { initializeApp }
-from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 
 import {
     getFirestore,
@@ -11,24 +11,24 @@ import {
     query,
     where
 }
-from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+    from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
 
 const app =
-initializeApp(firebaseConfig);
+    initializeApp(firebaseConfig);
 
 const db =
-getFirestore(app);
+    getFirestore(app);
 
 let currentSelectedDate = "";
 
 const STORAGE_KEY = "mini4wd_user";
 
 const userSelect =
-document.getElementById("userSelect");
+    document.getElementById("userSelect");
 
-userSelect.addEventListener("change", async ()=>{
+userSelect.addEventListener("change", async () => {
 
     // 選択されたユーザーIDを保存
     localStorage.setItem(
@@ -43,69 +43,69 @@ userSelect.addEventListener("change", async ()=>{
 let currentDate = new Date();
 
 const calendar =
-document.getElementById("calendar");
+    document.getElementById("calendar");
 
 const monthLabel =
-document.getElementById("monthLabel");
+    document.getElementById("monthLabel");
 
-async function renderCalendar(){
+async function renderCalendar() {
 
-    calendar.innerHTML="";
+    calendar.innerHTML = "";
 
     const year =
-    currentDate.getFullYear();
+        currentDate.getFullYear();
 
     const month =
-    currentDate.getMonth();
+        currentDate.getMonth();
 
     monthLabel.textContent =
-    `${year}年 ${month+1}月`;
+        `${year}年 ${month + 1}月`;
 
     const headers = [
-        {text:"日",cls:"sun-header"},
-        {text:"月",cls:""},
-        {text:"火",cls:""},
-        {text:"水",cls:""},
-        {text:"木",cls:""},
-        {text:"金",cls:""},
-        {text:"土",cls:"sat-header"}
+        { text: "日", cls: "sun-header" },
+        { text: "月", cls: "" },
+        { text: "火", cls: "" },
+        { text: "水", cls: "" },
+        { text: "木", cls: "" },
+        { text: "金", cls: "" },
+        { text: "土", cls: "sat-header" }
     ];
 
-    headers.forEach(h=>{
+    headers.forEach(h => {
 
         const div =
-        document.createElement("div");
+            document.createElement("div");
 
         div.className =
-        "day-header " + h.cls;
+            "day-header " + h.cls;
 
         div.textContent =
-        h.text;
+            h.text;
 
         calendar.appendChild(div);
 
     });
 
     const firstDay =
-    new Date(year, month, 1);
+        new Date(year, month, 1);
 
     const startDay =
-    firstDay.getDay();
+        firstDay.getDay();
 
     const lastDate =
-    new Date(
-        year,
-        month+1,
-        0
-    ).getDate();
+        new Date(
+            year,
+            month + 1,
+            0
+        ).getDate();
 
-    for(let i=0;i<startDay;i++){
+    for (let i = 0; i < startDay; i++) {
 
         const blank =
-        document.createElement("div");
+            document.createElement("div");
 
         blank.className =
-        "day blank";
+            "day blank";
 
         calendar.appendChild(blank);
 
@@ -113,90 +113,90 @@ async function renderCalendar(){
 
     const today = new Date();
 
-    for(let day=1;
-        day<=lastDate;
-        day++){
+    for (let day = 1;
+        day <= lastDate;
+        day++) {
 
         const cell =
-        document.createElement("div");
+            document.createElement("div");
 
-        cell.className="day";
+        cell.className = "day";
 
         const dayOfWeek =
-        new Date(
-            year,
-            month,
-            day
-        ).getDay();
+            new Date(
+                year,
+                month,
+                day
+            ).getDay();
 
-        if(dayOfWeek===0){
+        if (dayOfWeek === 0) {
             cell.classList.add(
                 "sunday"
             );
         }
 
-        if(dayOfWeek===6){
+        if (dayOfWeek === 6) {
             cell.classList.add(
                 "saturday"
             );
         }
 
-        if(
-            today.getFullYear()===year &&
-            today.getMonth()===month &&
-            today.getDate()===day
-        ){
+        if (
+            today.getFullYear() === year &&
+            today.getMonth() === month &&
+            today.getDate() === day
+        ) {
             cell.classList.add(
                 "today"
             );
         }
 
         cell.innerHTML =
-        `<div class="day-number">${day}</div>
+            `<div class="day-number">${day}</div>
         <div class="day-status"></div>`;
-        
-        cell.addEventListener("click",()=>{
 
-        selectedDate.textContent =
-        `${year}/${monthString}/${dayString}`;
-        
-        currentSelectedDate =
-        `${year}-${monthString}-${dayString}`;
+        cell.addEventListener("click", () => {
 
-        // 前回読み込んだドキュメントIDをリセット
-        currentAttendanceDocId = null;
+            selectedDate.textContent =
+                `${year}/${monthString}/${dayString}`;
 
-        selectedUser.textContent =
-            getUserDisplayName(
+            currentSelectedDate =
+                `${year}-${monthString}-${dayString}`;
+
+            // 前回読み込んだドキュメントIDをリセット
+            currentAttendanceDocId = null;
+
+            selectedUser.textContent =
+                getUserDisplayName(
+                    userSelect.value
+                );
+
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden";
+
+            loadAttendance(
+                currentSelectedDate,
                 userSelect.value
             );
-
-        modal.style.display="block";
-        document.body.style.overflow = "hidden";
-        
-        loadAttendance(
-        currentSelectedDate,
-        userSelect.value
-        );
-        loadAttendanceList(
-        currentSelectedDate
-        );
+            loadAttendanceList(
+                currentSelectedDate
+            );
 
         });
-        
+
         const monthString =
-        String(month + 1)
-        .padStart(2,"0");
+            String(month + 1)
+                .padStart(2, "0");
 
         const dayString =
-        String(day)
-        .padStart(2,"0");
-        
+            String(day)
+                .padStart(2, "0");
+
         const targetDate =
-        `${year}-${monthString}-${dayString}`;
+            `${year}-${monthString}-${dayString}`;
 
         cell.dataset.date =
-        targetDate;
+            targetDate;
 
         calendar.appendChild(cell);
 
@@ -207,82 +207,82 @@ async function renderCalendar(){
 }
 
 document
-.getElementById("prevBtn")
-.addEventListener("click", async ()=>{
+    .getElementById("prevBtn")
+    .addEventListener("click", async () => {
 
-    currentDate.setMonth(
-        currentDate.getMonth()-1
-    );
+        currentDate.setMonth(
+            currentDate.getMonth() - 1
+        );
 
-    await renderCalendar();
+        await renderCalendar();
 
-});
-
-document
-.getElementById("closeBtn")
-.addEventListener("click", ()=>{
-
-    modal.style.display="none";
-    document.body.style.overflow = "";
-
-});
+    });
 
 document
-.getElementById("saveBtn")
-.addEventListener("click", async ()=>{
+    .getElementById("closeBtn")
+    .addEventListener("click", () => {
 
-    const userId = userSelect.value;
-    const userName = getUserDisplayName(userId);
+        modal.style.display = "none";
+        document.body.style.overflow = "";
 
-    const status =
-    document
-    .getElementById("status")
-    .value;
-
-    const location =
-    document
-    .getElementById("location")
-    .value;
-
-    const comment =
-    document
-    .getElementById("comment")
-    .value;
-
-   const docId = currentAttendanceDocId
-    || `${currentSelectedDate}_${userId}`;
-
-    await setDoc(
-        doc(db,"attendance",docId),
-        {
-         userId,
-         user: userName,
-
-         date: currentSelectedDate,
-         status,
-         location,
-         comment
-      }
-    );
-
-    modal.style.display="none";
-    document.body.style.overflow = "";
-    
-    await loadCalendarStatus();
-
-});
+    });
 
 document
-.getElementById("nextBtn")
-.addEventListener("click", async ()=>{
+    .getElementById("saveBtn")
+    .addEventListener("click", async () => {
 
-    currentDate.setMonth(
-        currentDate.getMonth()+1
-    );
+        const userId = userSelect.value;
+        const userName = getUserDisplayName(userId);
 
-    await renderCalendar();
+        const status =
+            document
+                .getElementById("status")
+                .value;
 
-});
+        const location =
+            document
+                .getElementById("location")
+                .value;
+
+        const comment =
+            document
+                .getElementById("comment")
+                .value;
+
+        const docId = currentAttendanceDocId
+            || `${currentSelectedDate}_${userId}`;
+
+        await setDoc(
+            doc(db, "attendance", docId),
+            {
+                userId,
+                user: userName,
+
+                date: currentSelectedDate,
+                status,
+                location,
+                comment
+            }
+        );
+
+        modal.style.display = "none";
+        document.body.style.overflow = "";
+
+        await loadCalendarStatus();
+
+    });
+
+document
+    .getElementById("nextBtn")
+    .addEventListener("click", async () => {
+
+        currentDate.setMonth(
+            currentDate.getMonth() + 1
+        );
+
+        await renderCalendar();
+
+    });
 
 await loadUsers();
 await loadLocations();
@@ -290,7 +290,7 @@ await loadLocations();
 // 保存されているユーザーIDを復元
 const savedUser = localStorage.getItem(STORAGE_KEY);
 
-if(savedUser){
+if (savedUser) {
     userSelect.value = savedUser;
 }
 
@@ -298,56 +298,56 @@ if(savedUser){
 await renderCalendar();
 
 const modal =
-document.getElementById("modal");
+    document.getElementById("modal");
 
 const selectedDate =
-document.getElementById("selectedDate");
+    document.getElementById("selectedDate");
 
 const selectedUser =
-document.getElementById("selectedUser");
+    document.getElementById("selectedUser");
 
 document
-.querySelectorAll(".status-btn")
-.forEach(btn=>{
+    .querySelectorAll(".status-btn")
+    .forEach(btn => {
 
-    btn.addEventListener("click",()=>{
+        btn.addEventListener("click", () => {
 
-        document
-        .querySelectorAll(".status-btn")
-        .forEach(b=>
-            b.classList.remove("selected")
-        );
+            document
+                .querySelectorAll(".status-btn")
+                .forEach(b =>
+                    b.classList.remove("selected")
+                );
 
-        btn.classList.add("selected");
+            btn.classList.add("selected");
 
-        document
-        .getElementById("status")
-        .value =
-        btn.dataset.status;
+            document
+                .getElementById("status")
+                .value =
+                btn.dataset.status;
+
+        });
 
     });
 
-});
-
 let currentAttendanceDocId = null;
 
-async function loadAttendance(date,user){
+async function loadAttendance(date, user) {
 
     // まずユーザーIDで検索
     let docId =
-    `${date}_${user}`;
+        `${date}_${user}`;
 
     let docRef =
-    doc(
-        db,
-        "attendance",
-        docId
-    );
+        doc(
+            db,
+            "attendance",
+            docId
+        );
 
     let docSnap = await getDoc(docRef);
 
     // IDで見つからなければ旧形式の名前で検索
-    if(!docSnap.exists()){
+    if (!docSnap.exists()) {
 
         const userName =
             userSelect.options[
@@ -368,7 +368,7 @@ async function loadAttendance(date,user){
     }
 
     // どちらでも見つからなければ初期化
-    if(!docSnap.exists()){
+    if (!docSnap.exists()) {
 
         resetForm();
 
@@ -380,22 +380,22 @@ async function loadAttendance(date,user){
     currentAttendanceDocId = docSnap.id;
 
     const data =
-    docSnap.data();
+        docSnap.data();
 
     document
-    .getElementById("status")
-    .value =
-    data.status || "○";
+        .getElementById("status")
+        .value =
+        data.status || "○";
 
     document
-    .getElementById("location")
-    .value =
-    data.location || "";
+        .getElementById("location")
+        .value =
+        data.location || "";
 
     document
-    .getElementById("comment")
-    .value =
-    data.comment || "";
+        .getElementById("comment")
+        .value =
+        data.comment || "";
 
     setStatusButton(
         data.status || "○"
@@ -403,56 +403,56 @@ async function loadAttendance(date,user){
 
 }
 
-function setStatusButton(status){
+function setStatusButton(status) {
 
     document
-    .querySelectorAll(".status-btn")
-    .forEach(btn=>{
+        .querySelectorAll(".status-btn")
+        .forEach(btn => {
 
-        btn.classList.remove(
-            "selected"
-        );
-
-        if(
-            btn.dataset.status
-            === status
-        ){
-            btn.classList.add(
+            btn.classList.remove(
                 "selected"
             );
-        }
 
-    });
+            if (
+                btn.dataset.status
+                === status
+            ) {
+                btn.classList.add(
+                    "selected"
+                );
+            }
+
+        });
 
 }
 
-function resetForm(){
+function resetForm() {
 
     document
-    .getElementById("status")
-    .value = "○";
+        .getElementById("status")
+        .value = "○";
 
     document
-    .getElementById("location")
-    .selectedIndex = 0;
+        .getElementById("location")
+        .selectedIndex = 0;
 
     document
-    .getElementById("comment")
-    .value = "";
+        .getElementById("comment")
+        .value = "";
 
     setStatusButton("○");
 
 }
 
-async function loadAttendanceList(date){
+async function loadAttendanceList(date) {
 
     const attendanceList =
-    document.getElementById(
-        "attendanceList"
-    );
+        document.getElementById(
+            "attendanceList"
+        );
 
     attendanceList.innerHTML =
-    "読込中...";
+        "読込中...";
 
     // 選択した日付のデータだけ取得
     const q = query(
@@ -461,14 +461,14 @@ async function loadAttendanceList(date){
     );
 
     const snapshot =
-    await getDocs(q);
+        await getDocs(q);
 
     let html = "";
 
-    snapshot.forEach(docSnap=>{
+    snapshot.forEach(docSnap => {
 
         const data =
-        docSnap.data();
+            docSnap.data();
 
         html += `
         <div>
@@ -485,19 +485,19 @@ async function loadAttendanceList(date){
 
     });
 
-    if(html===""){
+    if (html === "") {
 
         html =
-        "まだ登録者はいません";
+            "まだ登録者はいません";
 
     }
 
     attendanceList.innerHTML =
-    html;
+        html;
 
 }
 
-async function loadCalendarStatus(){
+async function loadCalendarStatus() {
 
     const year =
         currentDate.getFullYear();
@@ -506,27 +506,27 @@ async function loadCalendarStatus(){
         currentDate.getMonth() + 1;
 
     const monthString =
-        String(month).padStart(2,"0");
+        String(month).padStart(2, "0");
 
     const startDate =
         `${year}-${monthString}-01`;
 
     const endDate =
         new Date(
-        year,
-        month,
-        0
-    );
+            year,
+            month,
+            0
+        );
 
     const lastDay =
         String(endDate.getDate())
-        .padStart(2,"0");
+            .padStart(2, "0");
 
     const endDateStr =
         `${year}-${monthString}-${lastDay}`;
 
     const q = query(
-        collection(db,"attendance"),
+        collection(db, "attendance"),
         where("date", ">=", startDate),
         where("date", "<=", endDateStr)
     );
@@ -536,16 +536,16 @@ async function loadCalendarStatus(){
 
     const currentUser =
         userSelect.value;
-    
+
     //日ごとの集計
     const dateSummary = {};
 
-    snapshot.forEach(docSnap=>{
+    snapshot.forEach(docSnap => {
 
         const data = docSnap.data();
         const date = data.date;
 
-        if(!dateSummary[date]){
+        if (!dateSummary[date]) {
             dateSummary[date] = {
                 circle: 0,
                 triangle: 0,
@@ -553,61 +553,61 @@ async function loadCalendarStatus(){
                 myStatus: null
             };
         }
-        
-        switch(data.status){
-        case "○" :
-            dateSummary[date].circle++;
-        break;
-        case "△" :
-            dateSummary[date].triangle++;
-        break;
-        case "×" :
-            dateSummary[date].cross++;
-        break;
+
+        switch (data.status) {
+            case "○":
+                dateSummary[date].circle++;
+                break;
+            case "△":
+                dateSummary[date].triangle++;
+                break;
+            case "×":
+                dateSummary[date].cross++;
+                break;
         }
-        
+
         //自分の回答を保存
-        if(data.userId === currentUser){
+        if (data.userId === currentUser) {
             dateSummary[date].myStatus = data.status;
         }
-        
+
     });
 
     //カレンダーへ反映
     Object.keys(dateSummary).forEach(date => {
-        
+
         const dayCell = document.querySelector(
             `[data-date="${date}"]`
         );
-        
-        if(!dayCell) return;
-        
-        const statusDiv = 
+
+        if (!dayCell) return;
+
+        const statusDiv =
             dayCell.querySelector(".day-status");
-        
-        const s =dateSummary[date];
+
+        const s = dateSummary[date];
 
         //全部0なら何も表示しない
         if (
             s.circle === 0 &&
             s.triangle === 0 &&
             s.cross === 0
-        ){
+        ) {
             statusDiv.innerHTML = "";
             return;
         }
-        
+
         let html = "";
-        
+
         html += `<span class="circle">〇${s.circle}</span><br>`;
         html += `<span class="triangle">△${s.triangle}</span><br>`;
         html += `<span class="cross">×${s.cross}</span>`;
-        
+
         statusDiv.innerHTML = html;
-        
+
         let targetClass = "";
-        
-        switch (s.myStatus){
+
+        switch (s.myStatus) {
             case "○":
                 targetClass = ".circle";
                 break;
@@ -618,25 +618,25 @@ async function loadCalendarStatus(){
                 targetClass = ".cross";
                 break;
         }
-        
-        if (targetClass){
-            
-            const target = 
+
+        if (targetClass) {
+
+            const target =
                 statusDiv.querySelector(targetClass);
-            
-            if(target){
+
+            if (target) {
                 target.classList.add("my-status");
             }
-         }
-     });
+        }
+    });
 }
 
-async function loadUsers(){
+async function loadUsers() {
 
     const select =
-    document.getElementById(
-        "userSelect"
-    );
+        document.getElementById(
+            "userSelect"
+        );
 
     select.innerHTML = "";
 
@@ -659,22 +659,22 @@ async function loadUsers(){
     });
 
     users.sort(
-        (a,b)=>
-        a.sortOrder - b.sortOrder
+        (a, b) =>
+            a.sortOrder - b.sortOrder
     );
 
-    users.forEach(user=>{
+    users.forEach(user => {
 
         const option =
-        document.createElement(
-            "option"
-        );
+            document.createElement(
+                "option"
+            );
 
         option.value =
-        user.id;
+            user.id;
 
         option.textContent =
-        user.displayName;
+            user.displayName;
 
         select.appendChild(
             option
@@ -684,16 +684,16 @@ async function loadUsers(){
 
 }
 
-async function loadLocations(){
+async function loadLocations() {
 
     const select =
-    document.getElementById(
-        "location"
-    );
+        document.getElementById(
+            "location"
+        );
 
     // 初期選択肢を設定
     select.innerHTML =
-    '<option value="">-</option>';
+        '<option value="">-</option>';
 
     const q = query(
         collection(db, "locations"),
@@ -714,22 +714,22 @@ async function loadLocations(){
     });
 
     locations.sort(
-        (a,b)=>
-        a.sortOrder - b.sortOrder
+        (a, b) =>
+            a.sortOrder - b.sortOrder
     );
 
-    locations.forEach(location=>{
+    locations.forEach(location => {
 
         const option =
-        document.createElement(
-            "option"
-        );
+            document.createElement(
+                "option"
+            );
 
         option.value =
-        location.displayName;
+            location.displayName;
 
         option.textContent =
-        location.displayName;
+            location.displayName;
 
         select.appendChild(
             option
@@ -739,10 +739,10 @@ async function loadLocations(){
 
 }
 
-function getUserDisplayName(userId){
+function getUserDisplayName(userId) {
 
     const option =
-    userSelect.selectedOptions[0];
+        userSelect.selectedOptions[0];
 
     return option
         ? option.textContent
